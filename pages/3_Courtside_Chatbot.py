@@ -24,11 +24,6 @@ st.info(
 )
 
 
-st.info(
-    "I can explain basketball strategy and analytics concepts, "
-    "but I can't check real NBA game statistics here yet. "
-    "That feature is planned for Lab 4."
-)
 st.warning(
     "Privacy Notice: This chatbot uses Google Gemini. "
     "Your messages are sent to Google's AI service and may be "
