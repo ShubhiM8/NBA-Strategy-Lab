@@ -20,7 +20,6 @@ from nba_extra_tools import find_coaching_gaps, compare_home_away
 st.set_page_config(page_title="Courtside AI Analyst | NBA Strategy Lab", layout="wide")
 
 st.title("Courtside AI Analyst")
-st.caption("Ask a question. The agent looks up historical NBA records, then shows its evidence.")
 
 with st.container(border=True):
     a, b, c = st.columns(3)
@@ -30,7 +29,6 @@ with st.container(border=True):
         st.metric("Available tools", "4")
     with c:
         st.metric("Evidence", "Visible")
-    st.caption("Historical team game summaries (not live scores). Results may include playoffs; statistical differences do not establish causation.")
 
 with st.sidebar:
     st.header("Courtside AI")
@@ -170,8 +168,18 @@ with guide:
 with main:
     answer_tab, help_tab = st.tabs(["Agent conversation", "Methodology"])
     with help_tab:
-        st.write("Results are computed in Python from the same games.csv and teams.csv used by the NBA Data Dashboard. Gemini chooses tools, but the calculations come from the CSV files.")
-        st.write("The data records final scores and box-score aggregates, not live results. Associations with winning are descriptive, not causal.")
+        st.write(
+            "We use past NBA games to compare teams and see what "
+            "they do differently when they win or lose. When you "
+            "ask a question, our AI picks a tool to look through "
+            "the data and explain what it finds."
+        )
+
+        st.write(
+            "The stats come from real NBA games, but we don't "
+            "have live scores. Also, just because two things "
+            "happen together doesn't mean one causes the other."
+        )
     with answer_tab:
         for msg in st.session_state.agent_chat:
             with st.chat_message(msg["role"]):
