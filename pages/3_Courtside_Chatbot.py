@@ -13,8 +13,16 @@ st.set_page_config(page_title="Courtside Chatbot", layout="wide")
 st.title("Courtside Chatbot")
 st.caption(
     "NBA strategy conversation powered by Google Gemini · "
-    "Lab 3 (no live statistics lookup)"
+    "Lab 3 strategy chatbot (no dataset tools; use Agent for historical statistics)"
 )
+
+st.info(
+    "I can explain basketball strategy and analytics concepts, "
+    "but this original Lab 3 chatbot does not query game statistics. "
+    "For historical NBA records and data-backed answers, "
+    "open the **Agent** page in the sidebar."
+)
+
 
 st.info(
     "I can explain basketball strategy and analytics concepts, "
@@ -113,14 +121,11 @@ SYSTEM = (
 # Initialize Gemini agent
 try:
     agent = Agent(
-        "google:gemini-3.8-flash",
+        "google:gemini-3.5-flash-lite",
         instructions=SYSTEM
     )
-except Exception:
-    st.error(
-        "Could not initialize the Gemini chatbot. "
-        "Please check the model configuration."
-    )
+except Exception as e:
+    st.error(f"Gemini initialization failed: {type(e).__name__}: {str(e)}")
     st.stop()
 
 # Initialize conversation memory

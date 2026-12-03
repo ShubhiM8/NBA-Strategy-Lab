@@ -23,12 +23,15 @@ with third:
     st.info("**3 · Coaching Insights**\n\nExplore league benchmarks and home-court differences.")
 
 st.header("Explore the app")
+
 st.markdown(
     "- **NBA Data Dashboard** — five interactive analyses using real historical NBA game records.\n"
     "- **Courtside Chatbot** — discuss basketball strategy with a Gemini-powered assistant. "
-    "It does **not** look up game statistics in Lab 3.\n"
-    "- **Lab 4 Agent (coming next)** — planned data-connected assistant."
+    "This Lab 3 page explains concepts without dataset lookup tools.\n"
+    "- **Courtside AI Analyst (Lab 4 Agent)** — analyze real historical NBA records "
+    "using four Python tools, with AI answers, tool-call evidence, and visual comparisons."
 )
+
 
 st.header("About the data")
 st.write(
